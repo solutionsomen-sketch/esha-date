@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For ESHA ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    overflow: hidden;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+/* Intro screen */
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    animation: fadeOut 4s forwards;
+}
+
+@keyframes fadeOut {
+    0% {opacity:1;}
+    80% {opacity:1;}
+    100% {opacity:0; visibility:hidden;}
+}
+
+/* Main */
+#main {
+    display: none;
+    padding-top: 60px;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+}
+
+.box {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 20px;
+    width: 320px;
+    margin: auto;
+}
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.yes { background: #00ff9d; }
+.no { background: #ff4d4d; position: absolute; }
+
+select, input {
+    width: 90%;
+    padding: 8px;
+    margin: 8px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">ESHA 💖</div>
+
+<div id="main">
+    <h1>Hey ESHA 💕</h1>
+    <h3>— From Usama 💌</h3>
+
+    <div class="box" id="questionBox">
+        <p>You make my days better… 😊<br><br>
+        Will you go on a date with me? 💖</p>
+
+        <button class="yes" onclick="sayYes()">YES 😍</button>
+        <button class="no" id="noBtn">NO 😜</button>
+    </div>
+
+    <div class="box" id="form" style="display:none;">
+        <h3>Yay!! 🎉 Let's plan our date 💌</h3>
+
+        <input type="date" id="date"><br>
+
+        <select id="food">
+            <option>Pizza 🍕</option>
+            <option>Burger 🍔</option>
+            <option>BBQ 🍗</option>
+            <option>Desi Food 🍛</option>
+        </select>
+
+        <select id="place">
+            <option>Cafe ☕</option>
+            <option>Restaurant 🍽️</option>
+            <option>Park 🌳</option>
+            <option>Rooftop 🌆</option>
+        </select>
+
+        <button onclick="submitPlan()">Confirm 💖</button>
+
+        <p id="result"></p>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+// Show main after intro
+setTimeout(() => {
+    document.getElementById("main").style.display = "block";
+}, 4000);
+
+// Floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+// No button escape 😄
+let noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+});
+
+// Yes click
+function sayYes() {
+    document.getElementById("questionBox").style.display = "none";
+    document.getElementById("form").style.display = "block";
+    document.getElementById("music").play();
+}
+
+// Submit plan
+function submitPlan() {
+    let date = document.getElementById("date").value;
+    let food = document.getElementById("food").value;
+    let place = document.getElementById("place").value;
+
+    if(date === "") {
+        alert("Pick a date 😊");
+        return;
+    }
+
+    let message = `Hey Usama 💖\nI choose:\nDate: ${date}\nFood: ${food}\nPlace: ${place}`;
+
+    document.getElementById("result").innerHTML =
+        "Perfect 😍<br>" + message + "<br><br>Opening WhatsApp...";
+
+    let url = "https://wa.me/?text=" + encodeURIComponent(message);
+
+    setTimeout(() => {
+        window.open(url, "_blank");
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
